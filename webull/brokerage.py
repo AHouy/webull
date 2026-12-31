@@ -1,5 +1,8 @@
 """US brokerage v1 resources. No automatic trading authorization or retries."""
 import uuid
+from datetime import datetime, timedelta
+
+import pytz
 import requests
 
 
@@ -57,10 +60,6 @@ ORDER_PATHS = {
 }
 
 
-# These reads returned trade.token.expire without separate trading authorization.
-TRADE_AUTH_READS = {READS['account'], READS['open_orders'], 'profitloss/' + PNL['summary']}
-
-
 class Brokerage:
     def _broker_request(self, route, params=None, body=None, *, write=False):
         if not self._account_id:
@@ -70,7 +69,7 @@ class Brokerage:
         if not write and route not in READS.values() and route not in {
                 'profitloss/' + path for path in PNL.values()}:
             raise ValueError('Not a recognized brokerage read')
-        include_token = write or (route in TRADE_AUTH_READS and bool(self._trade_token))
+        include_token = bool(self._trade_token)
         query = dict(params or {}, secAccountId=self._account_id)
         url = self._urls.base_ustrade_url + '/trading/v1/webull/' + route
         try:
@@ -120,6 +119,10 @@ class Brokerage:
             filters['tickerId'] = ticker_id
         if (start_date is None) != (end_date is None):
             raise ValueError('Provide both dates or neither')
+        if report == 'ticker_orders' and start_date is None:
+            today = datetime.now(pytz.timezone('America/New_York')).date()
+            start_date = (today - timedelta(days=365)).isoformat()
+            end_date = today.isoformat()
         if start_date is not None:
             filters.update(startDate=start_date, endDate=end_date)
         elif report not in ('today', 'tickers'):
@@ -128,7 +131,12 @@ class Brokerage:
             filters['first'] = 'false'
         if report == 'period':
             filters.setdefault('periodType', 'Day')
-        if report == 'summary':
+        if report == 'ticker_options':
+            filters.setdefault('pageIndex', 1)
+            filters.setdefault('pageSize', 20)
+        if report == 'ticker_orders':
+            filters.setdefault('limit', 20)
+        if report in ('summary', 'return'):
             filters.setdefault('indexTickerId', 913353822)
         return self._broker_request('profitloss/' + PNL[report], filters)
 

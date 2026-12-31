@@ -70,3 +70,12 @@ Base revision d3a8ee5, Python 3.12 on macOS. Checks use mocks unless explicitly 
   previously submitted an empty password. It now prompts without echo,
   cancels on blank input and refuses redirects. Regression checks are
   test_pin_prompt_uses_session_domain_once and test_pin_cancel.
+
+- **V1 read authorization, fixed.** On 73a271b only three reads included
+  an existing trading session. All 31 remaining routes now include it.
+  Verified by test_broker_read_headers, test_reports and live reads.
+- **P&L HTTP 400, fixed.** With an authorized session, return, ticker_options
+  and ticker_orders failed with the default parameters. Adding the summary
+  benchmark, option pagination, and explicit dates plus a limit for orders
+  resolved the live errors. Ticker options was empty. Regression coverage
+  in test_report_parameters and test_ticker_order_window.

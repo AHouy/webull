@@ -19,8 +19,7 @@ def test_broker_read_headers(client, requests_mock, resource):
     method = 'POST' if resource in ('activities', 'history', 'futures_history') else 'GET'
     requests_mock.register_uri(method, BASE + READS[resource], json=[])
     assert client.get_brokerage_data(resource) == []
-    expected = 'mock' if resource in ('account', 'open_orders') else None
-    assert requests_mock.last_request.headers.get('t_token') == expected
+    assert requests_mock.last_request.headers.get('t_token') == 'mock', 'Forward existing trading authorization on brokerage reads'
     assert requests_mock.last_request.headers.get("t_time", "").isdigit(), "Send t_time on brokerage reads"
     assert requests_mock.last_request.qs['secaccountid'] == ['account']
 
@@ -30,8 +29,7 @@ def test_reports(client, requests_mock, report):
     requests_mock.get(BASE + 'profitloss/' + PNL[report], json={'items': []})
     kw = {'ticker_id': 12} if report.startswith('ticker_') else {}
     assert client.get_brokerage_pnl(report, **kw) == {'items': []}
-    expected = 'mock' if report == 'summary' else None
-    assert requests_mock.last_request.headers.get('t_token') == expected
+    assert requests_mock.last_request.headers.get('t_token') == 'mock', 'Forward existing trading authorization on brokerage reads'
     assert requests_mock.last_request.headers.get("t_time", "").isdigit(), "Send t_time on brokerage reads"
 
 
@@ -139,3 +137,32 @@ def test_missing_trade_authorization_is_reported_without_retry(client, requests_
     assert 'sensitive' not in str(exc.value)
     assert 't_token' not in requests_mock.last_request.headers
     assert requests_mock.call_count == 1
+
+
+@pytest.mark.parametrize('report, defaults', [
+    ('return', {'indextickerid': ['913353822']}),
+    ('ticker_options', {'pageindex': ['1'], 'pagesize': ['20']}),
+    ('ticker_orders', {'limit': ['20']}),
+])
+def test_report_parameters(client, requests_mock, report, defaults):
+    requests_mock.get(BASE + 'profitloss/' + PNL[report], json={})
+    client.get_brokerage_pnl(report, start_date='2026-01-01', end_date='2026-12-01',
+                             **({'ticker_id': 42} if report.startswith('ticker_') else {}))
+    query = requests_mock.last_request.qs
+    assert defaults.items() <= query.items(), 'Supply the benchmark or pagination for this report'
+    assert 'daterangetype' not in query
+
+
+def test_ticker_order_window(client, requests_mock):
+    from datetime import date, timedelta
+
+    requests_mock.get(BASE + 'profitloss/' + PNL['ticker_orders'], json={})
+    client.get_brokerage_pnl('ticker_orders', ticker_id=42)
+    query = requests_mock.last_request.qs
+    assert 'daterangetype' not in query, 'Send explicit dates for ticker orders to avoid HTTP 400'
+    assert date.fromisoformat(query['enddate'][0]) - date.fromisoformat(query['startdate'][0]) == timedelta(days=365)
+    client.get_brokerage_pnl('ticker_orders', ticker_id=42, limit=8,
+                             start_date='2025-01-01', end_date='2025-01-31')
+    query = requests_mock.last_request.qs
+    assert query['startdate'] == ['2025-01-01'] and query['enddate'] == ['2025-01-31']
+    assert query['limit'] == ['8']

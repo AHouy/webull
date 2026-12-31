@@ -86,13 +86,12 @@ New read methods return decoded JSON. Response shapes may differ from legacy cal
 
 Use `webull.from_session(path)` for brokerage access. Call `get_account_id()`
 before requesting an account summary. Selection clears previous trading
-authorization. All v1 reads send a millisecond timestamp. Asset summary,
-open orders and P&L summary also use existing in-memory trading authorization
+authorization. All v1 brokerage reads send a millisecond timestamp and use in-memory trading authorization
 when available. A 403 never triggers automatic login or retries.
 
 Run `.venv/bin/python check_brokerage.py /path/to/session.json` in a local
 terminal. This selects the first brokerage account, calls `get_trade_token()`
-once, then reads those three summaries in the same process. Enter the PIN
+once, then reads asset summary, open orders and P&L summary in the same process. Enter the PIN
 only at the hidden prompt. Blank input cancels. The verification POST uses
 the session user domain and `/api/user/v1/security/login` without redirects.
 The script prints statuses only and never writes the PIN or trading token
@@ -109,7 +108,7 @@ payloads or financial values are included. HTTP 200 does not guarantee data.
 | Read group | Observed result |
 |---|---|
 | Account discovery and home | Successful, including positions, portfolio and open orders through the older account summary |
-| V1 brokerage | Asset summary, open orders and P&L summary succeeded after interactive PIN verification. Without trading authorization all three returned HTTP 403 trade.token.expire. Remaining resources were tested with mocks. |
+| V1 brokerage | Asset summary, open orders and P&L summary succeeded after interactive PIN verification. Without trading authorization all three returned HTTP 403 trade.token.expire. All remaining 31 routes returned successful responses after fixes. Ticker options returned an empty result. Generic and futures detail used existing option history, so stock and futures payloads remain unverified. |
 | Market history | Verified populated stock, crypto, option and dated futures bars using the history routes. The latest-update routes previously returned empty series. |
 | Other market reads | Quotes, option chains and expirations, financial statements, analyst research, capital flow, ETF and institutional holdings, short interest, rankings, news, press releases, earnings, splits, dividends and exchange calendars returned HTTP 200. |
 | Screener | The server ended pagination before the reported total. `get_all_tickers` warns and returns the available unique records. |
@@ -129,7 +128,11 @@ former combined ranking response is no longer available.
 `get_brokerage_data(resource, **filters)` and
 `get_brokerage_pnl(report, start_date=..., end_date=...)`.
 For example, the period report accepts `periodType='Day'`.
-Ticker-specific reports take `ticker_id`. Use `get_futures_account()`
+Ticker-specific reports take `ticker_id`. Ticker order history requires explicit
+dates on the wire. It defaults to today in New York and 365 days earlier,
+with a limit of 20. Pass `start_date` and `end_date` to select another window.
+Ticker options defaults to page 1 with 20 results. The return report uses
+the summary benchmark unless overridden with `indexTickerId`. Use `get_futures_account()`
 for the futures summary and `get_history_orders(futures=True)` for futures
 history. These methods raise `BrokerageError` on rejection and never
 switch accounts or obtain a trading PIN automatically.
@@ -195,7 +198,7 @@ builders should use the methods below. HTTP failures raise `PaperError`.
 | Instruments | `get_stock_position`, `get_option_position`, `get_futures_position` | All returned HTTP 200. Futures uses the browser's zero-quantity BUY query to retrieve margin and position information. |
 | Lookup | `search_paper_tickers`, `get_paper_ticker_info`, `get_paper_ticker_permission` | Verified live. Search and ticker information use POST for reads. |
 | P&L | `get_today_pnl`, `get_pnl_summary`, `get_daily_pnl`, `get_period_pnl`, `get_pnl_trades`, `get_dividends`, `get_ticker_pnl`, `get_ticker_pnl_trend` | All ten account and ticker routes returned HTTP 200 |
-| Record-specific reads | `get_position_orders`, `get_futures_order_detail` | Mocked only. Require a position ID or existing futures order ID. |
+| Record-specific reads | `get_position_orders`, `get_futures_order_detail` | Mocked only. No eligible position or futures order was found in the live paper accounts. |
 | Stocks | `place_order`, `modify_order` | Mocked only |
 | Single-leg options | `place_order_option`, `modify_order_option` | Mocked only |
 | Futures | `place_order_futures`, `modify_order_futures` | Mocked only |
