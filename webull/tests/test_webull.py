@@ -26,7 +26,7 @@ def reqmock():
 
 @pytest.fixture
 def wb():
-    return webull()
+    return webull(did='fixture-device')
 
 
 #####################################################

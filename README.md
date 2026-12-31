@@ -1,3 +1,13 @@
+# Local web client fork
+
+See the [setup, session behavior and endpoint audit](WEB_CLIENT.md) before using this fork. For future updates, [fetch and review the public Webull client](WEB_CLIENT.md#fetch-the-public-web-client).
+
+See the [paper trading API and read-only example](WEB_CLIENT.md#paper-trading) for account selection, options, futures and P&L.
+
+See [brokerage and market data coverage](WEB_CLIENT.md#brokerage-and-market-data) for the live results and unverified operations.
+
+The upstream README follows.
+
 # Webull
 APIs for webull, you are free to use, but code not extensively checked and Webull may update the APIs or the endpoints at any time.
 https://www.webull.com/

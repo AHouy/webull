@@ -5,7 +5,7 @@ with open("README.md", "r") as fh:
 
 setuptools.setup(
     name="webull",
-    version="0.6.1",
+    version="0.6.1+local.web",
     author="ted chou",
     description="The unofficial python interface for the WeBull API",
     license='MIT',
@@ -22,16 +22,16 @@ setuptools.setup(
         "pandas>=0.25.3",
         "python-dateutil>=2.8.1",
         "pytz>=2020.1",
-        "requests>=2.23.0",
+        "requests>=2.32.4",
         "six>=1.14.0",
         "urllib3>=1.25.9",
         "email-validator>=1.1.0",
-        "paho-mqtt>=1.6.0"
+        "paho-mqtt>=1.6.0,<2"
     ],
     classifiers=[
         "Programming Language :: Python :: 3",
         "License :: OSI Approved :: MIT License",
         "Operating System :: OS Independent",
     ],
-    python_requires='>=3.6',
+    python_requires='>=3.8',
 )

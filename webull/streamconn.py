@@ -113,7 +113,22 @@ class StreamConn :
         return on_connect, on_subscribe, on_price_message, on_order_message, on_unsubscribe
 
 
-    def connect(self, did, access_token=None) :
+    def connect_quotes(self, client):
+        """Check session expiry before opening a single quotes connection."""
+        if self.client_streaming_quotes is not None:
+            raise RuntimeError('Disconnect the existing quote stream first')
+        if client._token_expire and client._refresh_token:
+            client.refresh_if_needed()
+        self.connect(client._did, client._access_token, include_orders=False)
+
+    def disconnect(self):
+        for client in (self.client_order_upd, self.client_streaming_quotes):
+            if client is not None:
+                client.disconnect()
+                client.loop_stop()
+        self.client_order_upd = self.client_streaming_quotes = None
+
+    def connect(self, did, access_token=None, *, include_orders=True) :
             if access_token is None:
                 say_hello = {"header":
                                  {"did": did,
@@ -137,12 +152,12 @@ class StreamConn :
             #in the callback functions
             on_connect, on_subscribe, on_price_message, on_order_message, on_unsubscribe = self._setup_callbacks()
 
-            if not access_token is None:
+            if include_orders and access_token is not None:
                 # no need to listen to order updates if you don't have a access token
                 # paper trade order updates are not send down this socket, I believe they
                 # are polled every 30=60 seconds from the app
 
-                self.client_order_upd = mqtt.Client(did, transport='websockets')
+                self.client_order_upd = mqtt.Client(client_id=did, transport='websockets')
                 self.client_order_upd.on_connect = on_connect
                 self.client_order_upd.on_subscribe = on_subscribe
                 self.client_order_upd.on_message = on_order_message
@@ -188,15 +203,17 @@ class StreamConn :
             time.sleep(2)  # so theres time for message to print
             os._exit(6)
 
+    @staticmethod
+    def _quote_topic(ticker_id, level):
+        return json.dumps({'tickerIds': [int(ticker_id)], 'type': str(level)}, separators=(',', ':'))
+
     def subscribe(self, tId=None, level=105):
-        #you can only use curly brackets for variables in a f string
-        self.client_streaming_quotes.subscribe('{'+f'"tickerIds":[{tId}],"type":"{level}"'+'}')
+        self.client_streaming_quotes.subscribe(self._quote_topic(tId, level))
         self.client_streaming_quotes.loop()
 
-
     def unsubscribe(self, tId=None, level=105):
-        self.client_streaming_quotes.unsubscribe(f'["type={level}&tid={tId}"]')
-        #self.client_streaming_quotes.loop() #no need for this, you should already be in a loop
+        self.client_streaming_quotes.unsubscribe(self._quote_topic(tId, level))
+        self.client_streaming_quotes.loop()
 
 
 if __name__ == '__main__':
