@@ -79,3 +79,28 @@ Base revision d3a8ee5, Python 3.12 on macOS. Checks use mocks unless explicitly 
   benchmark, option pagination, and explicit dates plus a limit for orders
   resolved the live errors. Ticker options was empty. Regression coverage
   in test_report_parameters and test_ticker_order_window.
+
+## December 31 client expansion (base 2e937c7)
+
+- **Same-day orders, fallback verified.** The app's listTodayOrdersByPage
+  returned 404 for the tested account. Date-filtered history returned a
+  successful response. Only this route's 404 triggers fallback. See
+  test_today_orders_fallback_only_on_missing_route.
+- **P&L benchmark, fixed.** Legacy summary returned 400 with dates alone.
+  Adding indexTickerId worked live. See test_legacy_summary_benchmark.
+- **Web reads, fixed.** Incomplete screen filters, ranking identifiers,
+  overnight broker ID, calendar type and bond period caused 4xx or 5xx
+  responses. Corrected requests succeeded. See test_screening_and_ranking_defaults
+  and test_overnight_and_bond_parameters. Empty 200 on the latest notice now
+  returns None, covered by test_no_notice_and_unexpected_empty_response.
+- **Mapping errors, fixed offline.** The initial expansion exposed global
+  trading services via the paper class, misclassified a follow action as a
+  read, used GET for learning history and wrapped cloud arrays as objects.
+  No live follow or cloud change was attempted. See test_paper_blocks_real_account_services,
+  test_follow_is_not_a_read_and_history_uses_post and test_cloud_settings_wire_format.
+- **Unresolved service responses.** User and membership requests listed in
+  READ_RESULTS.tsv returned 403 despite an unexpired local access token.
+  The bond histogram and match count returned 500 with the screener's
+  security subtype and range field. Request incompatibility is suspected,
+  not confirmed. The option exercise buying-power query returned 417 for
+  insufficient contracts. No exercise or order was submitted.

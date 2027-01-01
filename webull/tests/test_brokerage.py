@@ -16,7 +16,10 @@ def client(requests_mock):
 
 @pytest.mark.parametrize('resource', READS)
 def test_broker_read_headers(client, requests_mock, resource):
-    method = 'POST' if resource in ('activities', 'history', 'futures_history') else 'GET'
+    method = 'POST' if resource in (
+        'activities', 'history', 'futures_history', 'today_orders', 'option_exercises',
+        'configuration', 'features', 'agreement_detail', 'commission', 'bond_quotes',
+        'agreement_by_code', 'bond_estimate', 'combo_buying_power') else 'GET'
     requests_mock.register_uri(method, BASE + READS[resource], json=[])
     assert client.get_brokerage_data(resource) == []
     assert requests_mock.last_request.headers.get('t_token') == 'mock', 'Forward existing trading authorization on brokerage reads'
@@ -166,3 +169,29 @@ def test_ticker_order_window(client, requests_mock):
     query = requests_mock.last_request.qs
     assert query['startdate'] == ['2025-01-01'] and query['enddate'] == ['2025-01-31']
     assert query['limit'] == ['8']
+
+
+def test_today_orders_fallback_only_on_missing_route(client, requests_mock):
+    requests_mock.post(BASE + 'order/listTodayOrdersByPage', status_code=404)
+    requests_mock.post(BASE + 'order/list', json=[])
+    assert client.get_brokerage_data('today_orders', startTimeStr='2026-12-31', status='Filled') == []
+    query = requests_mock.last_request.json()
+    assert query['startTimeStr'] == query['endTimeStr'] == '2026-12-31'
+    assert query['dateType'] == 'FILLED' and query['status'] == 'Filled'
+    requests_mock.post(BASE + 'order/listTodayOrdersByPage', status_code=403)
+    with pytest.raises(BrokerageError, match='403'):
+        client.get_brokerage_data('today_orders')
+    assert requests_mock.call_count == 3, 'Never retry authorization errors'
+
+
+def test_config_query_scope(client, requests_mock):
+    requests_mock.post(BASE + 'config/getConfigs', json={})
+    client.get_brokerage_data('configuration', keys=['profitloss.archive.date'])
+    assert requests_mock.last_request.json() == {'keys': ['profitloss.archive.date']}
+    assert requests_mock.last_request.qs['secaccountid'] == ['account']
+
+
+def test_legacy_summary_benchmark(client, requests_mock):
+    requests_mock.get(BASE + 'profitloss/' + PNL['legacy_summary'], json={})
+    client.get_brokerage_pnl('legacy_summary')
+    assert requests_mock.last_request.qs.get('indextickerid') == ['913353822'], 'Include benchmark ticker'

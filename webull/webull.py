@@ -19,8 +19,10 @@ from pytz import timezone
 from . import endpoints, session
 from .paper import PaperTrading
 from .brokerage import Brokerage
+from .webreads import WebReads
+from .webchanges import WebChanges
 
-class webull(Brokerage):
+class webull(Brokerage, WebReads, WebChanges):
 
     def __init__(self, region_code=None, *, did=None) :
         self._did = did or self._get_did()

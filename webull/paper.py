@@ -185,6 +185,12 @@ class PaperTrading:
             raise ValueError('Explicitly confirm the selected paper account ID')
         return self._request_paper('v1/account/reset', amount=_positive(amount))
 
+    def get_service_data(self, resource, **params):
+        from .webreads import SERVICES
+        if SERVICES.get(resource, '').startswith('trading/'):
+            return self._unsupported()
+        return super().get_service_data(resource, **params)
+
     def _unsupported(self, *args, **kwargs):
         raise NotImplementedError('No equivalent paper route. Real brokerage calls are disabled.')
 

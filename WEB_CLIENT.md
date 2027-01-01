@@ -82,6 +82,58 @@ New read methods return decoded JSON. Response shapes may differ from legacy cal
 - Options and research include `get_option_quotes_batch`, `get_option_overview`, `get_statement` and `get_screener_config`.
 - News and alerts include `get_news_feed` and `get_ticker_alerts`.
 
+## December 31 route audit
+
+[WEB_ROUTES.tsv](WEB_ROUTES.tsv) lists the path strings found in 40 entry
+scripts and two additional runtime chunks. Of 552 strings, 409 matched a
+mocked request, 134 need review and nine are prefixes. The scan covers
+literal `api/` paths and paper paths. Dynamic URLs, protocol messages,
+server entitlements, response semantics and browser-only interactions
+require separate verification. A path match alone cannot verify parity.
+Unmapped areas include Hong Kong and employee stock plan trading,
+onboarding, identity challenges, subscriptions, signing, uploads and
+some advanced order actions.
+
+[READ_RESULTS.tsv](READ_RESULTS.tsv) records the 236 new read resources.
+Each result describes the latest sample for that resource. `ok` means a
+nonempty decoded response, `empty` means a successful falsey response,
+`offline` means only mocked and `fallback` means the daily orders endpoint
+returned 404 and date-filtered order history succeeded. No resource in
+this table submits an order. The verb column distinguishes JSON POST
+queries from GET queries. Missing record identifiers, account types and
+unconfirmed request parameters limit live testing. Some reads, including
+statement links, can return sensitive data. Do not log raw results.
+
+The catalog column in WEB_ROUTES.tsv gives the Python method and the
+resource key. Pass Webull request fields by their browser names. These
+examples use a client loaded from a session file.
+
+```python
+profile = client.get_market_data('company', tickerId=client.get_ticker('AAPL'))
+options = client.get_market_data('option_screen', filter={}, page={'fetchSize': 10})
+earnings = client.get_market_data('earnings_rank')
+headlines = client.get_community_data('regional_news', regionId=6)
+sentiment = client.get_service_data('fear_greed')
+```
+
+A caller-supplied field replaces the corresponding default, including
+nested fields such as `page`. [webreads.py](webull/webreads.py) lists
+the defaults. Market, community and service queries never attach the
+trading token. The paper client rejects global brokerage services.
+US account reads use the selected account and any separate trading
+authorization. Examples include `get_brokerage_data('risk')`,
+`get_brokerage_data('today_orders')` and
+`get_brokerage_pnl('ticker_realized', ticker_id=...)`.
+Only a 404 for today's orders triggers a history fallback. Results use
+the history response shape and pagination in that case.
+
+The 39 non-trading operations in [webchanges.py](webull/webchanges.py)
+can change account settings or publish content. They are separate
+from reads and tested only with mocks. Use the relevant `change_*` method
+with its action name and the full browser payload. Do not assume a failed
+network request left the account unchanged. The indicator delete method
+uses GET and is a write.
+
 ## Brokerage and market data
 
 Use `webull.from_session(path)` for brokerage access. Call `get_account_id()`
@@ -100,7 +152,7 @@ to the session file.
 Use `paper_webull` for simulation. Paper accounts reject
 brokerage requests.
 
-### Live read coverage
+### Earlier live read coverage (before the December 31 expansion)
 
 These checks reflect a single local session. No account identifiers, order
 payloads or financial values are included. HTTP 200 does not guarantee data.
@@ -108,7 +160,7 @@ payloads or financial values are included. HTTP 200 does not guarantee data.
 | Read group | Observed result |
 |---|---|
 | Account discovery and home | Successful, including positions, portfolio and open orders through the older account summary |
-| V1 brokerage | Asset summary, open orders and P&L summary succeeded after interactive PIN verification. Without trading authorization all three returned HTTP 403 trade.token.expire. All remaining 31 routes returned successful responses after fixes. Ticker options returned an empty result. Generic and futures detail used existing option history, so stock and futures payloads remain unverified. |
+| V1 brokerage | Asset summary, open orders and P&L summary succeeded after interactive PIN verification. Without trading authorization all three returned HTTP 403 trade.token.expire. The other 31 original routes returned successful responses after fixes. Ticker options returned an empty result. Generic and futures detail used existing option history, so stock and futures payloads remain unverified. |
 | Market history | Verified populated stock, crypto, option and dated futures bars using the history routes. The latest-update routes previously returned empty series. |
 | Other market reads | Quotes, option chains and expirations, financial statements, analyst research, capital flow, ETF and institutional holdings, short interest, rankings, news, press releases, earnings, splits, dividends and exchange calendars returned HTTP 200. |
 | Screener | The server ended pagination before the reported total. `get_all_tickers` warns and returns the available unique records. |
@@ -222,7 +274,7 @@ The original source tree and build files are not included. Bundle names change
 with each release. Discover them from the current signed-out page each time.
 
 Run this block in a terminal with Python 3 and curl. It downloads the public
-entry page and selected scripts to a fresh temporary directory outside Git.
+entry pages and their linked scripts to a fresh temporary directory outside Git.
 It uses no cookies or credentials and does not execute the downloaded scripts.
 
 ```sh
@@ -247,9 +299,10 @@ class Scripts(HTMLParser):
             urls.add(urljoin(app, dict(attrs)['src']))
 
 urls = set()
-html = fetch(app)
-(out / 'index.html').write_bytes(html)
-Scripts().feed(html.decode('utf-8'))
+for page in ('', 'watch', 'trade', 'paper'):
+    html = fetch(urljoin(app, page))
+    (out / ((page or 'index') + '.html')).write_bytes(html)
+    Scripts().feed(html.decode('utf-8'))
 modules = {'common', 'public', 'ticker', 'market', 'watchlist', 'quote',
            'options', 'trade', 'paper', 'webull-libs', 'webull-core', 'community'}
 with (out / 'manifest.txt').open('w') as manifest:
@@ -260,11 +313,9 @@ with (out / 'manifest.txt').open('w') as manifest:
         if not re.fullmatch(r'/v1/webquotes-g/[\w-]+\.[a-f0-9]+\.js', parsed.path):
             continue
         filename = Path(parsed.path).name
-        if filename.split('.')[0] not in modules:
-            continue
         (out / filename).write_bytes(fetch(url))
         print(url, file=manifest)
-        modules.remove(filename.split('.')[0])
+        modules.discard(filename.split('.')[0])
 if modules:
     raise SystemExit('Missing modules, inspect index.html: ' + ', '.join(sorted(modules)))
 PY
@@ -274,6 +325,15 @@ If a module is missing, inspect the script tags in the saved HTML or use
 the Network panel's JS filter after reloading the signed-out app. Confirm
 any changes to the CDN, directory or filename pattern before updating the
 filter. The entry page may omit modules loaded only when opening a feature.
+
+For this snapshot, the app runtime additionally referenced chunks 33
+(indicator.worker) and 645. Inspect the runtime for the current chunk names
+and hashes and include those files from the same CDN directory. Keep
+snapshots outside the repository. From the fork root run
+`.venv/bin/python audit_web_client.py /path/to/snapshot > /tmp/webull-routes.tsv`.
+The audit inventories string literals and runs the offline tests to record
+the exact paths matched by mocks. Diff the result against [WEB_ROUTES.tsv](WEB_ROUTES.tsv).
+It does not execute downloaded JavaScript or use a live login.
 
 ### Review a release
 

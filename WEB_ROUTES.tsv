@@ -1,0 +1,553 @@
+path	bundles	catalog entry	offline check
+analytics/rating/indicators	public	get_market_data:ratings	mocked
+app/abtest/config	public	get_service_data:app_experiments	mocked
+app/channel/download	common		review
+app/cloud/gets	common	get_service_data:cloud_settings	mocked
+app/cloud/save	common	change_customization:save_cloud	mocked
+app/cloud/upload	common		review
+app/config	public	get_service_data:app_config	mocked
+app/indicator/addUpdateIndicator	common	change_customization:save_indicator	mocked
+app/indicator/deleteIndicator	common	change_customization:delete_indicator	mocked
+app/indicator/favoriteOrCancelIndicator	common	change_customization:favorite_indicator	mocked
+app/indicator/indicatorInfo	pineCode	get_service_data:indicator_info	mocked
+app/indicator/searchIndicator	common	get_service_data:indicator_search	mocked
+app/indicator/userIndicatorInfo	pineCode	get_service_data:user_indicators	mocked
+app/strategy/addUpdateStrategy	common	change_customization:save_strategy	mocked
+app/strategy/batchDeleteStrategy	common	change_customization:delete_strategies	mocked
+app/strategy/getStrategy	common	get_service_data:strategies	mocked
+app/version/last	common	get_service_data:app_version	mocked
+app/version/upgrade	common	get_service_data:app_upgrade	mocked
+bgw/explore/calendar/	market		prefix
+bgw/explore/calendar/dividend	public		mocked
+bgw/explore/calendar/earnings	public		mocked
+bgw/explore/calendar/splits	public		mocked
+bgw/ipo/listIpo	market,public	get_market_data:ipos	mocked
+bgw/market/futures-main-contracts	public	get_market_data:futures_contracts	mocked
+bgw/market/index	market,public	get_market_data:market_index	mocked
+bgw/market/ipolist	market,public	get_market_data:regional_ipos	mocked
+bgw/market/load-forex	market,public	get_market_data:forex	mocked
+bgw/market/pcIndex	market,public	get_market_data:market_tabs	mocked
+bgw/market/stock-home	market,public	get_market_data:stock_home	mocked
+bgw/quote/microTrend	common	get_market_data:micro_trend	mocked
+bgw/quote/realtime	public	get_market_data:realtime	mocked
+bgw/quotes/portfolio/batchStockAndOptions	market,public	get_market_data:batch_quotes	mocked
+bonds/charts/trend	ticker	get_market_data:bond_trend	mocked
+bonds/multiple/yield	market	get_market_data:bond_yields	mocked
+bonds/realtime/query	public	get_market_data:bond_quote	mocked
+config/help-center/target	common		review
+crypto/charts/kdata/latest	ticker	get_market_data:crypto_latest	mocked
+crypto/charts/query	ticker		mocked
+draw/quote/charts/queryDraw	ticker	get_market_data:drawings	mocked
+draw/quote/charts/removeDraw	ticker	change_customization:remove_drawing	mocked
+draw/quote/charts/saveDraw	ticker	change_customization:save_drawing	mocked
+edu/v1/l/course/getCourseInfo	public	get_service_data:course	mocked
+edu/v1/l/lesson/getCoursewareDetail	public	get_service_data:courseware	mocked
+edu/v1/tag/hybrid/list	public	get_service_data:course_content	mocked
+edu/v1/tag/lesson/list	public	get_service_data:lessons	mocked
+edu/v1/tag/parent/list	public	get_service_data:course_tags	mocked
+edu/v3/history/list	public	get_service_data:learning_history	mocked
+fund/assetsMore	quote	get_market_data:fund_assets	mocked
+fund/brief/archives	public	get_market_data:fund_profile	mocked
+fund/brief/fileList	public	get_market_data:fund_files	mocked
+fund/brief/manager	public	get_market_data:fund_managers	mocked
+fund/history	public	get_market_data:fund_history	mocked
+fund/history/trend	public	get_market_data:fund_trend	mocked
+fund/mutf-dividend	public	get_market_data:fund_dividends	mocked
+fund/performanceList	public	get_market_data:fund_performance	mocked
+futures/charts/latest	ticker	get_market_data:futures_latest	mocked
+futures/charts/multi-mirco	common	get_market_data:futures_micro	mocked
+futures/charts/query	ticker		mocked
+futures/realtime/depth	public	get_market_data:futures_depth	mocked
+futures/realtime/query	public	get_market_data:futures_quote	mocked
+information/bonds/batch-remind	common	get_market_data:bond_events	mocked
+information/brief/holdersDetail	public	get_market_data:holders	mocked
+information/brief/shortInterest	quote		mocked
+information/company/queryEtfList	public		mocked
+information/company/queryInsiderList	public	get_market_data:insiders	mocked
+information/company/queryKeyExecutivesList	public	get_market_data:executives	mocked
+information/financial/balancesheet	quote		mocked
+information/financial/base-face	public		mocked
+information/financial/cashflow	quote		mocked
+information/financial/forecast	quote	get_market_data:forecast	mocked
+information/financial/incomestatement	quote		mocked
+information/fund/assetsMore	quote	get_market_data:etf_assets	mocked
+information/fund/bonus	public	get_market_data:etf_bonus	mocked
+information/fund/performanceList	public	get_market_data:etf_performance	mocked
+information/fund/queryBriefMore	public	get_market_data:etf_profile	mocked
+information/ipo/queryIpo	public	get_market_data:ipo	mocked
+information/news/	watchlist		prefix
+information/news/aiNewsSetting	public		review
+information/news/dailyNews	common	get_community_data:daily_news	mocked
+information/news/flashNews	common		mocked
+information/news/newsInfo	ticker	get_community_data:news_detail	mocked
+information/news/newsRemind	ticker	get_community_data:news_alerts	mocked
+information/news/portfolioNews/v9	watchlist	get_community_data:portfolio_news	mocked
+information/news/regionNews	market,public	get_community_data:regional_news	mocked
+information/news/tickerNewses/v9	public		mocked
+information/news/userAiNewsSetting	public	get_community_data:news_preferences	mocked
+information/news/webTrendingNews	common		mocked
+information/remind/list	public	get_market_data:reminders	mocked
+information/securities/analysis	quote		mocked
+information/securities/eps	public	get_market_data:eps	mocked
+information/securities/pack	public		mocked
+information/stock/getInstitutionalHolding	public		mocked
+information/stock/getTickerDividendes	public	get_market_data:ticker_dividends	mocked
+market/brief/queryCompanyBrief	public	get_market_data:company	mocked
+market/calendar/count	public	get_market_data:calendar_counts	mocked
+market/calendar/daily-report	common	get_market_data:calendar_report	mocked
+market/calendar/dividend	market,public	get_market_data:dividend_calendar	mocked
+market/calendar/earnings	market,public	get_market_data:earnings_calendar	mocked
+market/calendar/economic	market,public	get_market_data:economic_calendar	mocked
+market/calendar/exTradeTimeDiff	public		mocked
+market/calendar/split	market,public	get_market_data:split_calendar	mocked
+market/calendar/times	public		mocked
+market/currency/all	public	get_market_data:currencies	mocked
+market/foreign/all	public	get_market_data:exchange_rates	mocked
+market/region/all	public,webull-libs	get_market_data:regions	mocked
+market/region/id	public	get_market_data:region	mocked
+membership/cache/benefits/queryConfigInfo	public	get_service_data:benefits	mocked
+membership/cache/savings/cancelRenewal	public		review
+membership/cache/savings/queryAllSavingInfo	public		review
+membership/sub/cancelAutoSub	public		review
+membership/sub/pay/queryPayConfig	public		review
+membership/sub/renewAutoSub	public		review
+membership/user/queryUserSubDetail	public	get_service_data:subscription_detail	mocked
+oas/christmas/config	common		review
+oas/invite/inviteCode	common		review
+operation/activity/giftstock/listGiftStockNum	common		review
+operation/advert/close	common		review
+operation/advert/list	common		review
+operation/cs/help-center/config/replaceParam	common		review
+operation/cs/service-center/crash/add	common		review
+operation/cs/service-center/suggestion/add	common		review
+operation/cs/service-center/suggestion/detail	common	get_service_data:feedback_detail	mocked
+operation/cs/service-center/suggestion/list	common	get_service_data:feedback_list	mocked
+operation/cs/service-center/suggestion/reply	common		review
+operation/cs/service-center/suggestion/upload-file	common		review
+operation/cs/service-center/suggestion/uploadlog	common		review
+operation/group/verify	common		review
+operation/message/getUnReadNumByTypesForWeb	common	get_service_data:unread_counts	mocked
+operation/message/initpage	common		review
+operation/message/list	common	get_service_data:messages	mocked
+operation/message/markAsRead	common		review
+operation/notice-message/last	common	get_service_data:last_notice	mocked
+operation/notice-message/mark	common		review
+operation/popmessage/list	common		review
+paper/getTickerInfo	paper		mocked
+paper/search/ticker	paper		mocked
+paper/tickerPool/exist	paper		mocked
+paper/v1/account/myaccounts	paper		mocked
+paper/v1/account/reset	paper		mocked
+paper/v1/account/summary	paper		mocked
+paper/v1/order/cancel	paper		mocked
+paper/v1/order/futuresDetail	paper		mocked
+paper/v1/order/futuresPlace	paper		mocked
+paper/v1/order/futuresReplace	paper		mocked
+paper/v1/order/getAccountDetailAndPosition	paper		mocked
+paper/v1/order/getFuturesAccountDetailAndPosition	paper		mocked
+paper/v1/order/getOptionAccountDetailAndPosition	paper		mocked
+paper/v1/order/list	paper		mocked
+paper/v1/order/optionPlace	paper		mocked
+paper/v1/order/optionReplace	paper		mocked
+paper/v1/order/place	paper		mocked
+paper/v1/order/rePlace	paper		mocked
+paper/v1/position/nextOrders	paper		mocked
+paper/v1/profitLoss/account/dayStatistics	paper		mocked
+paper/v1/profitLoss/account/dividends	paper		mocked
+paper/v1/profitLoss/account/periodStatistics	paper		mocked
+paper/v1/profitLoss/account/summary	paper		mocked
+paper/v1/profitLoss/account/todaySummary	paper		mocked
+paper/v1/profitLoss/account/trades	paper		mocked
+paper/v1/profitLoss/ticker/dividends	paper		mocked
+paper/v1/profitLoss/ticker/list	paper		mocked
+paper/v1/profitLoss/ticker/trades	paper		mocked
+paper/v1/profitLoss/ticker/trend	paper		mocked
+personal/portfolio/addTicker	watchlist	change_watchlist:add	mocked
+personal/portfolio/batchSetPortfolioOrder	watchlist	change_watchlist:reorder	mocked
+personal/portfolio/create	watchlist	change_watchlist:create	mocked
+personal/portfolio/delete	watchlist	change_watchlist:delete	mocked
+personal/portfolio/deleteTicker	watchlist	change_watchlist:remove	mocked
+personal/portfolio/moveTicker	watchlist	change_watchlist:move	mocked
+personal/portfolio/update	watchlist	change_watchlist:update	mocked
+personal/portfolio/updateTickerSort	watchlist	change_watchlist:reorder_ticker	mocked
+personal/portfolio/v2/addPortfolioBatchTicker	watchlist	change_watchlist:add_batch	mocked
+personal/portfolio/v2/check	watchlist		mocked
+position/portfolio-events	watchlist	get_market_data:portfolio_events	mocked
+purchase/exchange/datalevel	public	get_market_data:data_level	mocked
+purchase/exchange/switchHkDevice	public		review
+purchase/queryUserReminder	common	get_market_data:purchase_reminders	mocked
+purchase/queryUserSubscrible	common	get_market_data:subscriptions	mocked
+purchase/saveUserReminder	common	change_customization:purchase_reminder	mocked
+quote/broker/list	public	get_market_data:broker_list	mocked
+quote/charts/kdata/latest	ticker	get_market_data:stock_latest	mocked
+quote/charts/query-mini	ticker		mocked
+quote/charts/queryMinutesMin	ticker	get_market_data:minutes	mocked
+quote/charts/seconds	ticker	get_market_data:seconds	mocked
+quote/charts/seconds-mini	ticker	get_market_data:seconds_mini	mocked
+quote/futures/brief	public		mocked
+quote/futures/deals	public	get_market_data:futures_deals	mocked
+quote/option/chart/kdata	ticker		mocked
+quote/option/query/depth	public	get_market_data:option_depth	mocked
+quote/option/query/hasDepth	public	get_market_data:option_depth_available	mocked
+quote/option/quotes/detail	public		mocked
+quote/option/quotes/queryBatch	public		mocked
+quote/option/strategy/list	public		mocked
+quote/warning/getByTickerId	common		mocked
+quote/warning/list	common		mocked
+quote/warning/manage/overlap	common		mocked
+quotes/chip/query	chart	get_market_data:cost_distribution	mocked
+quotes/ticker/getPrice	trade	get_market_data:price	mocked
+quotes/upload/watchlist/image-ticker-parse	common		review
+search/	public		prefix
+search/pc/tickers	common		mocked
+search/stock	community	get_market_data:stock_search	mocked
+social/feed/	community		prefix
+social/feed/comment/create	community	change_community:comment	mocked
+social/feed/comment/replys	community	get_community_data:replies	mocked
+social/feed/config/global/inquireConfig	community	get_community_data:community_config	mocked
+social/feed/courseware/comments	community	get_community_data:course_comments	mocked
+social/feed/group/home	community	get_community_data:group	mocked
+social/feed/group/hot/tickers	community	get_community_data:group_tickers	mocked
+social/feed/group/posts	community	get_community_data:group_posts	mocked
+social/feed/group/search	community	get_community_data:search_groups	mocked
+social/feed/group/user/joinGroup	community	change_community:group_membership	mocked
+social/feed/group/user/joined/list	community	get_community_data:joined_groups	mocked
+social/feed/hot/siteIdeas	community	get_community_data:popular_ideas	mocked
+social/feed/live/comments	community	get_community_data:live_comments	mocked
+social/feed/newsPost/comments	community	get_community_data:news_comments	mocked
+social/feed/note/comments	community	get_community_data:note_comments	mocked
+social/feed/post/comments	community	get_community_data:post_comments	mocked
+social/feed/post/create	community	change_community:create_post	mocked
+social/feed/post/home	community	get_community_data:post	mocked
+social/feed/post/relay	community	change_community:share_post	mocked
+social/feed/related	community	change_community:follow	mocked
+social/feed/reply/create	community	change_community:reply	mocked
+social/feed/report	community		review
+social/feed/search/topic	community		mocked
+social/feed/search/users	community	get_community_data:search_users	mocked
+social/feed/square/follow	community	get_community_data:following	mocked
+social/feed/square/ideasPage	community	get_community_data:ideas	mocked
+social/feed/target/delete	ticker	change_community:delete_target	mocked
+social/feed/target/pullList	common,ticker	get_community_data:targets	mocked
+social/feed/target/queryListDetail	common,ticker	get_community_data:target_details	mocked
+social/feed/target/save	ticker	change_community:save_target	mocked
+social/feed/thumb	community	change_community:reaction	mocked
+social/feed/ticker/posts	community	get_community_data:ticker_posts	mocked
+social/feed/topic/create	community	change_community:create_topic	mocked
+social/feed/topic/home	community		mocked
+social/feed/topic/posts	community		mocked
+social/feed/upload/upImage	community		review
+social/feed/user/details	community	get_community_data:profile	mocked
+social/feed/user/getUserPublishList	community	get_community_data:publications	mocked
+social/feed/userPermission	community	get_community_data:permissions	mocked
+social/feed/vote/addOrUpdate	community	change_community:save_poll	mocked
+social/feed/vote/do	community	change_community:vote	mocked
+social/news/parseNewsUrl	community		review
+social/user/auth/agreeTreaty	community		review
+social/user/auth/checkAuthInfo	community	get_community_data:community_auth	mocked
+social/user/target/updateConvertStatus	common		review
+statistic/option/queryCallPutRatio	public	get_market_data:call_put_ratio	mocked
+statistic/option/queryDeals	public	get_market_data:option_deals	mocked
+statistic/option/queryVolumeAnalysis	public	get_market_data:option_volume	mocked
+stock/capitalflow/deals	public	get_market_data:deals	mocked
+stock/capitalflow/region	market	get_market_data:regional_flow	mocked
+stock/capitalflow/stat	public	get_market_data:volume	mocked
+stock/capitalflow/ticker	public		mocked
+stock/tickerRealTime/	public		prefix
+stock/tickerRealTime/getQuote	public		mocked
+stock/tickerRealTime/insidequote	public		mocked
+trade/v2/msg/	trade		prefix
+trading/v1/cloudbull/account/bpAndPositions	trade		review
+trading/v1/cloudbull/account/detail	trade		review
+trading/v1/cloudbull/account/home	trade		review
+trading/v1/cloudbull/asset/cashActivityHis/v2	common,trade		review
+trading/v1/cloudbull/asset/interest	trade		review
+trading/v1/cloudbull/ipo/order/list	trade		review
+trading/v1/cloudbull/ipo/ticker/list	market,public		review
+trading/v1/cloudbull/order/cancel	trade		review
+trading/v1/cloudbull/order/check	trade		review
+trading/v1/cloudbull/order/filledOrders	trade		review
+trading/v1/cloudbull/order/getOrderCost	trade		review
+trading/v1/cloudbull/order/getOrderQuantity	trade		review
+trading/v1/cloudbull/order/list	trade		review
+trading/v1/cloudbull/order/modify	trade		review
+trading/v1/cloudbull/order/place	trade		review
+trading/v1/cloudbull/order/timeRule/list	public		review
+trading/v1/global/positionTickers	watchlist	get_service_data:position_tickers	mocked
+trading/v1/global/rzone	public	get_service_data:routing_zone	mocked
+trading/v1/global/ticker/futures/search	trade	get_service_data:futures_search	mocked
+trading/v1/global/ticker/permission	trade	get_service_data:ticker_permission	mocked
+trading/v1/global/ticker/search	trade	get_service_data:trade_search	mocked
+trading/v1/global/tradetab/display	trade	get_service_data:trade_tabs	mocked
+trading/v1/global/webull-esop-trade-dispatcher/account/accountAssetSummary	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/activity/list	common,trade		review
+trading/v1/global/webull-esop-trade-dispatcher/cancelAndCloseOrders	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/comboOptionCheck	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/dayRemainTradeTimesV3	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/export	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/getOptionAccountOrderInfo	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/optionCheck	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/optionCheckPlace	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/order/cancelByTicker	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/order/checkOrModify	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/order/checkOrPlace	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/order/detail	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/order/estimate	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/order/estimateByTicker	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/order/filledOrders	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/order/list	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/order/listTodayOrdersByPage	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/order/openOrders	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/order/stockOrderCancel	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/stockOrderCheck	trade		review
+trading/v1/global/webull-esop-trade-dispatcher/ticker/permission	trade		review
+trading/v1/global/webull-inst-support/esop/participant/accountInfos/display	trade		review
+trading/v1/global/webull-inst-support/esop/participant/accountInfos/queryLockupPeriod	trade		review
+trading/v1/webull/account/accountAssetSummary/v3	trade	get_brokerage_data:account	mocked
+trading/v1/webull/account/baseBrokerAccountInfo	trade	get_brokerage_data:broker	mocked
+trading/v1/webull/account/checkTaxBillPermission	trade	get_brokerage_data:tax_permission	mocked
+trading/v1/webull/account/config/save	trade		review
+trading/v1/webull/account/hasMembership	public	get_brokerage_data:membership	mocked
+trading/v1/webull/account/updatePdtProtection	trade		review
+trading/v1/webull/agreement/all	public	get_brokerage_data:agreements	mocked
+trading/v1/webull/agreement/biz/sign	public		review
+trading/v1/webull/agreement/detail	public	get_brokerage_data:agreement_detail	mocked
+trading/v1/webull/agreement/info	public	get_brokerage_data:agreement_status	mocked
+trading/v1/webull/agreement/listByCodeWithParams	public	get_brokerage_data:agreement_by_code	mocked
+trading/v1/webull/agreement/sign	public		review
+trading/v1/webull/application/individual/reOpen	trade		review
+trading/v1/webull/application/open/uploadImg/v2	public		review
+trading/v1/webull/asset/bpAndPosition	trade	get_brokerage_data:buying_power	mocked
+trading/v1/webull/asset/calcBpForComboModify	trade		review
+trading/v1/webull/asset/calcBpForComboPlace	trade	get_brokerage_data:combo_buying_power	mocked
+trading/v1/webull/asset/creditBp	common,trade	get_brokerage_data:credit	mocked
+trading/v1/webull/asset/future/account/summary	trade	get_brokerage_data:futures	mocked
+trading/v1/webull/asset/future/bpAndPosition	trade	get_brokerage_data:futures_buying_power	mocked
+trading/v1/webull/asset/future/combo/bpAndPosition	trade		review
+trading/v1/webull/asset/future/ticker/securityMarginInfo	public	get_brokerage_data:futures_margin	mocked
+trading/v1/webull/asset/marginRequireDetail	trade	get_brokerage_data:margin_requirements	mocked
+trading/v1/webull/bill/getStatementUrlByType	trade	get_brokerage_data:statement_url	mocked
+trading/v1/webull/bill/listHisStatement	trade	get_brokerage_data:statements	mocked
+trading/v1/webull/bill/listPreparedTaxDocuments	trade	get_brokerage_data:prepared_tax_documents	mocked
+trading/v1/webull/bill/listTaxDocuments	trade	get_brokerage_data:tax_documents	mocked
+trading/v1/webull/cashrecord/activities/bond/interests	trade	get_brokerage_data:bond_interest	mocked
+trading/v1/webull/cashrecord/activities/v2	common,trade	get_brokerage_data:activities	mocked
+trading/v1/webull/config/enabledFeatures	trade	get_brokerage_data:features	mocked
+trading/v1/webull/config/getConfigs	trade	get_brokerage_data:configuration	mocked
+trading/v1/webull/divIntrest/dividends	common,trade	get_brokerage_data:dividends	mocked
+trading/v1/webull/divIntrest/interests	common,trade	get_brokerage_data:interest	mocked
+trading/v1/webull/funding/transfer/last2YearContributionInfo	public	get_brokerage_data:contributions	mocked
+trading/v1/webull/ipo/order/pendings	trade	get_brokerage_data:pending_ipos	mocked
+trading/v1/webull/option/checkOptionExercise	trade		review
+trading/v1/webull/option/getBuyingPower	trade	get_brokerage_data:option_buying_power	mocked
+trading/v1/webull/option/listExerciseResult	trade	get_brokerage_data:option_exercises	mocked
+trading/v1/webull/option/saveOptionExercise	trade		review
+trading/v1/webull/order/bizLog/submit	trade		review
+trading/v1/webull/order/bondCheckPlace	trade		review
+trading/v1/webull/order/bondOrderCancel	trade		review
+trading/v1/webull/order/bonds/bondsAskBidList	trade	get_brokerage_data:bond_quotes	mocked
+trading/v1/webull/order/bonds/bondsOrderEstimate	trade	get_brokerage_data:bond_estimate	mocked
+trading/v1/webull/order/bonds/cashConvert	trade	get_brokerage_data:bond_conversion	mocked
+trading/v1/webull/order/cancelAndCloseOptionOrders	trade		review
+trading/v1/webull/order/cancelAndCloseOrders	trade		review
+trading/v1/webull/order/cancelAndReverse	trade		review
+trading/v1/webull/order/cancelByTicker	trade		review
+trading/v1/webull/order/checkModify	trade		mocked
+trading/v1/webull/order/checkPlace	trade		mocked
+trading/v1/webull/order/comboDetail	trade	get_brokerage_data:combo_detail	mocked
+trading/v1/webull/order/comboFuturesCancel	trade		mocked
+trading/v1/webull/order/comboFuturesCheckModify	trade		mocked
+trading/v1/webull/order/comboFuturesCheckPlace	trade		mocked
+trading/v1/webull/order/comboFuturesDetail	trade	get_brokerage_data:combo_futures_detail	mocked
+trading/v1/webull/order/comboOptionCancel	trade		mocked
+trading/v1/webull/order/comboOptionCheck	trade		review
+trading/v1/webull/order/comboOptionCheckModify	trade		mocked
+trading/v1/webull/order/comboOptionCheckPlace	trade		mocked
+trading/v1/webull/order/comboOptionDetail	trade	get_brokerage_data:combo_option_detail	mocked
+trading/v1/webull/order/comboOrderCancel	trade		mocked
+trading/v1/webull/order/comboOrderCheck	trade		review
+trading/v1/webull/order/comboOrderCheckModify	trade		mocked
+trading/v1/webull/order/comboOrderCheckPlace	trade		mocked
+trading/v1/webull/order/comboOrderModify	trade		review
+trading/v1/webull/order/comboOrderPlace	trade		review
+trading/v1/webull/order/dayRemainTradeTimesV3	trade	get_brokerage_data:day_trades	mocked
+trading/v1/webull/order/detail	trade	get_brokerage_data:order_detail	mocked
+trading/v1/webull/order/export	trade		review
+trading/v1/webull/order/filledOrders	trade	get_brokerage_data:filled_orders	mocked
+trading/v1/webull/order/futuresCanCancelList	trade	get_brokerage_data:cancellable_futures	mocked
+trading/v1/webull/order/futuresCancelAll	trade		review
+trading/v1/webull/order/futuresCheckModify	trade		mocked
+trading/v1/webull/order/futuresCheckPlace	trade		mocked
+trading/v1/webull/order/futuresDetail	trade	get_brokerage_data:futures_detail	mocked
+trading/v1/webull/order/futuresList	trade	get_brokerage_data:futures_history	mocked
+trading/v1/webull/order/futuresOrderCancel	trade		mocked
+trading/v1/webull/order/futuresSummary	trade	get_brokerage_data:futures_orders	mocked
+trading/v1/webull/order/getOptionAccountOrderInfo	trade	get_brokerage_data:option_account	mocked
+trading/v1/webull/order/getOrderCommissionFee	trade	get_brokerage_data:commission	mocked
+trading/v1/webull/order/getPreComboOptionOrderDetail	trade		review
+trading/v1/webull/order/list	trade	get_brokerage_data:history	mocked
+trading/v1/webull/order/listTodayOrdersByPage	trade	get_brokerage_data:today_orders	mocked
+trading/v1/webull/order/openOrders	trade	get_brokerage_data:open_orders	mocked
+trading/v1/webull/order/option/getPreOrderDetail	trade		review
+trading/v1/webull/order/optionCanTrade	trade	get_brokerage_data:option_eligibility	mocked
+trading/v1/webull/order/optionCancel	trade		mocked
+trading/v1/webull/order/optionCheck	trade		review
+trading/v1/webull/order/optionCheckModify	trade		mocked
+trading/v1/webull/order/optionCheckPlace	trade		mocked
+trading/v1/webull/order/optionDetail	trade	get_brokerage_data:option_detail	mocked
+trading/v1/webull/order/queryFlattenVO	trade	get_brokerage_data:flatten_info	mocked
+trading/v1/webull/order/stockOrderCancel	trade		mocked
+trading/v1/webull/order/stockOrderCheck	trade		review
+trading/v1/webull/position/slegDetail	trade	get_brokerage_data:position_leg	mocked
+trading/v1/webull/position/updateOptionExercise	trade		review
+trading/v1/webull/profitloss/account/	common		prefix
+trading/v1/webull/profitloss/account/activityIncome	trade	get_brokerage_pnl:activity_income	mocked
+trading/v1/webull/profitloss/account/components/v2	common,trade	get_brokerage_pnl:components	mocked
+trading/v1/webull/profitloss/account/constitute	trade	get_brokerage_pnl:composition	mocked
+trading/v1/webull/profitloss/account/dividend	common,trade	get_brokerage_pnl:dividends	mocked
+trading/v1/webull/profitloss/account/getProfitlossAccountSummary	trade	get_brokerage_pnl:legacy_summary	mocked
+trading/v1/webull/profitloss/account/interest	trade	get_brokerage_pnl:interest	mocked
+trading/v1/webull/profitloss/account/interestincome	trade	get_brokerage_pnl:interest_income	mocked
+trading/v1/webull/profitloss/account/listNetLiquidationTrend	trade	get_brokerage_pnl:equity	mocked
+trading/v1/webull/profitloss/account/otherfee	trade	get_brokerage_pnl:fees	mocked
+trading/v1/webull/profitloss/account/period	common,trade	get_brokerage_pnl:period	mocked
+trading/v1/webull/profitloss/account/summary/v2	common,trade	get_brokerage_pnl:summary	mocked
+trading/v1/webull/profitloss/account/ticker/realized	common	get_brokerage_pnl:realized	mocked
+trading/v1/webull/profitloss/account/todaySummary/v2	trade	get_brokerage_pnl:today	mocked
+trading/v1/webull/profitloss/account/trades	trade	get_brokerage_pnl:trades	mocked
+trading/v1/webull/profitloss/account/trend	trade	get_brokerage_pnl:trend	mocked
+trading/v1/webull/profitloss/account/yieldRate/v2	common,trade	get_brokerage_pnl:return	mocked
+trading/v1/webull/profitloss/futures/account/summary	trade	get_brokerage_pnl:futures	mocked
+trading/v1/webull/profitloss/ticker/all	trade	get_brokerage_pnl:tickers	mocked
+trading/v1/webull/profitloss/ticker/bonds	common,trade	get_brokerage_pnl:ticker_bonds	mocked
+trading/v1/webull/profitloss/ticker/bondsInterest	common	get_brokerage_pnl:ticker_bond_interest	mocked
+trading/v1/webull/profitloss/ticker/detail/v2	common,trade	get_brokerage_pnl:ticker_detail	mocked
+trading/v1/webull/profitloss/ticker/dividend	common,trade	get_brokerage_pnl:ticker_dividends	mocked
+trading/v1/webull/profitloss/ticker/options	common,trade	get_brokerage_pnl:ticker_options	mocked
+trading/v1/webull/profitloss/ticker/orderList	trade	get_brokerage_pnl:ticker_legacy_orders	mocked
+trading/v1/webull/profitloss/ticker/orderList/v2	common,trade	get_brokerage_pnl:ticker_orders	mocked
+trading/v1/webull/profitloss/ticker/realized/components	common	get_brokerage_pnl:ticker_realized	mocked
+trading/v1/webull/profitloss/ticker/summary/v2	common,trade	get_brokerage_pnl:ticker_summary	mocked
+trading/v1/webull/profitloss/ticker/tickerDetail	trade	get_brokerage_pnl:ticker_legacy_detail	mocked
+trading/v1/webull/profitloss/ticker/trend	trade	get_brokerage_pnl:ticker_trend	mocked
+trading/v1/webull/risk/detail	trade	get_brokerage_data:risk	mocked
+trading/v1/webull/wm/funds/order/detail	trade	get_brokerage_data:fund_detail	mocked
+trading/v1/webull/wm/funds/order/getTradingRules	public	get_brokerage_data:fund_rules	mocked
+trading/v1/webull/wm/funds/order/historyList	trade	get_brokerage_data:fund_history	mocked
+trading/v1/webull/wm/funds/order/list	trade	get_brokerage_data:fund_orders	mocked
+trading/v1/webull/wm/mutualFunds/order/getMfTradingRules	public	get_brokerage_data:mutual_fund_rules	mocked
+trading/v2/cloudbull/assets/risk/detail	trade		review
+urcs/v1/advert/list	common		review
+user/v1/area	common	get_service_data:area	mocked
+user/v1/device/deleteBatch	common		review
+user/v1/device/lockInfo	common		review
+user/v1/device/openDeviceLock	common		review
+user/v1/deviceAuthorize/check	trade		review
+user/v1/deviceAuthorize/loop	trade		review
+user/v1/login/account/v2	common		mocked
+user/v1/login/checkNewEquipment/v2	common		review
+user/v1/login/getQrCodeAccessKey	common		review
+user/v1/login/getTempKeyForWeb	common		review
+user/v1/login/kicked/out/info	common		review
+user/v1/login/loopLogin	common		review
+user/v1/login/refreshToken	common		mocked
+user/v1/login/third/facebook/pc/v3	public		review
+user/v1/login/third/google/pc/v2	public		review
+user/v1/logout	common		mocked
+user/v1/memos/queryAll	common	get_service_data:ticker_memos	mocked
+user/v1/memos/saveOrUpdate	common	change_customization:save_memo	mocked
+user/v1/register/account	common		review
+user/v1/risk/checkAnswer	webull-libs		mocked
+user/v1/risk/checkPwd	webull-libs		review
+user/v1/risk/getAllQuestionList	webull-libs		review
+user/v1/risk/getPrivacyQuestion	webull-libs		review
+user/v1/risk/getSecurityQuestion/v2	webull-libs		mocked
+user/v1/risk/needQuestion	trade		review
+user/v1/risk/needQuestion/v2	webull-libs		review
+user/v1/risk/nextSecurityQuestion/v2	webull-libs		mocked
+user/v1/risk/resetSecurityQuestionsByAccount	webull-libs		review
+user/v1/risk/securityQuestionInfo	trade		review
+user/v1/security/heartbeat	trade		review
+user/v1/security/login	trade		mocked
+user/v1/security/pwd/check	webull-libs		review
+user/v1/security/pwd/getExpireTime	trade	get_service_data:pin_timeout	mocked
+user/v1/security/pwd/setExpireTime	trade		review
+user/v1/security/pwd/update	webull-libs		review
+user/v1/settings/get	common	get_service_data:settings	mocked
+user/v1/settings/saveOrUpdate	common	change_customization:save_settings	mocked
+user/v1/userInfo/bindAccount	common		review
+user/v1/userInfo/bindAccount/v2	webull-libs		review
+user/v1/userInfo/changeAccount/v2	webull-libs		review
+user/v1/userInfo/nbboPredicate	common	get_service_data:nbbo	mocked
+user/v1/userInfo/queryUserDomain	webull-libs		review
+user/v1/userInfo/queryUserInfo/v2	common		mocked
+user/v1/userInfo/updatePwd	common		review
+user/v1/userInfo/updatePwd/v2	webull-libs		review
+user/v1/verificationCode/checkCode	common,trade,webull-libs		review
+user/v1/verificationCode/send/withCredentials	common,webull-libs		mocked
+user/v1/verificationCode/sliderPicPure	common		review
+warrant/charts/query	ticker	get_market_data:warrant_chart	mocked
+warrant/quotes/deals	public	get_market_data:warrant_deals	mocked
+warrant/quotes/getWarrantRealTime	public	get_market_data:warrant_quote	mocked
+warrant/wlas/capitalflow/stat	public	get_market_data:warrant_volume	mocked
+warrant/wlas/capitalflow/ticker	public	get_market_data:warrant_flow	mocked
+warrant/wlas/issuers	public	get_market_data:warrant_issuers	mocked
+warrant/wlas/list	public	get_market_data:warrant_list	mocked
+wealth/v1/cm/get_rate	public	get_service_data:cash_rate	mocked
+wealth/v1/wm-strategy/query_current_fear_greed_index	market	get_service_data:fear_greed	mocked
+wealth/v1/wm-strategy/query_history_fear_greed_index	market	get_service_data:sentiment_history	mocked
+wlas/bonds-screener/conf	public	get_market_data:bond_config	mocked
+wlas/bonds-screener/query	public	get_market_data:bond_screen	mocked
+wlas/bonds-screener/strategy/delete	public	change_screener:delete_bond	mocked
+wlas/bonds-screener/strategy/list	public	get_market_data:saved_bond_screens	mocked
+wlas/bonds-screener/strategy/save	public	change_screener:save_bond	mocked
+wlas/bonds-screener/v1/histogram	public	get_market_data:bond_histogram	mocked
+wlas/bonds-screener/v1/match-count	public	get_market_data:bond_screen_count	mocked
+wlas/bonds/	public		prefix
+wlas/bonds/corp-rank-list	market	get_market_data:corporate_bonds	mocked
+wlas/bonds/indexes	market,public	get_market_data:bond_indexes	mocked
+wlas/bonds/list	market,public	get_market_data:bonds	mocked
+wlas/config/range	public	get_market_data:range_rules	mocked
+wlas/etfinder/finder	market,public	get_market_data:etf_finder	mocked
+wlas/etfinder/pcFinder	market,public	get_market_data:etf_categories	mocked
+wlas/industry/IndustryList	market,public	get_market_data:industries	mocked
+wlas/industry/queryDetail	market,public	get_market_data:industry	mocked
+wlas/ipo/pricingList	market,public	get_market_data:ipo_pricing	mocked
+wlas/option/rank/list	options	get_market_data:option_rank	mocked
+wlas/option/screener/conf	public		mocked
+wlas/option/screener/count	public	get_market_data:option_screen_count	mocked
+wlas/option/screener/delete	public	change_screener:delete_option	mocked
+wlas/option/screener/distribution	public	get_market_data:option_distribution	mocked
+wlas/option/screener/list	public	get_market_data:saved_option_screens	mocked
+wlas/option/screener/query	public	get_market_data:option_screen	mocked
+wlas/option/screener/save	public	change_screener:save_option	mocked
+wlas/option/statistics/overview	public		mocked
+wlas/option/statistics/volatility-iv-date	public	get_market_data:iv_dates	mocked
+wlas/portfolio/changes	market,public	get_market_data:watchlist_changes	mocked
+wlas/portfolio/overnight-trade	public	get_market_data:watchlist_overnight	mocked
+wlas/ranking/	market		prefix
+wlas/ranking/52weeks	public	get_market_data:highs_lows	mocked
+wlas/ranking/common	market,public	get_market_data:common_rank	mocked
+wlas/ranking/dividend	public	get_market_data:dividend_rank	mocked
+wlas/ranking/earnings	public	get_market_data:earnings_rank	mocked
+wlas/ranking/futures	market,public	get_market_data:futures_rank	mocked
+wlas/ranking/overnight	public		mocked
+wlas/ranking/rsi-macd	market,public	get_market_data:technical_rank	mocked
+wlas/ranking/tc-rank	market,public	get_market_data:analyst_rank	mocked
+wlas/ranking/tc-summaries	common	get_market_data:analyst_summaries	mocked
+wlas/ranking/topActive	public		mocked
+wlas/ranking/v9/changes	market,public	get_market_data:changes	mocked
+wlas/ranking/v9/fall	common,public		mocked
+wlas/ranking/v9/rise	common,public		mocked
+wlas/ranking/watchlist-followers	common,market,public	get_market_data:followers_rank	mocked
+wlas/ranking/wtb-list	public	get_market_data:ranking_list	mocked
+wlas/screener/conf	public		mocked
+wlas/screener/ng/conf/derivative	market	get_market_data:derivative_config	mocked
+wlas/screener/ng/count	public	get_market_data:screen_count	mocked
+wlas/screener/ng/intervalDistrQuery	public	get_market_data:screen_distribution	mocked
+wlas/screener/ng/query	public		mocked
+wlas/screener/ng/query/derivative/webullLeverage	market,public	get_market_data:leveraged_screen	mocked
+wlas/screener/ng/strategy/add	public	change_screener:create_stock	mocked
+wlas/screener/ng/strategy/delete	public	change_screener:delete_stock	mocked
+wlas/screener/ng/strategy/list	public	get_market_data:saved_screens	mocked
+wlas/screener/ng/strategy/update	public	change_screener:update_stock	mocked

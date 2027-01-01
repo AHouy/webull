@@ -6,6 +6,8 @@ See the [paper trading API and read-only example](WEB_CLIENT.md#paper-trading) f
 
 See [brokerage and market data coverage](WEB_CLIENT.md#brokerage-and-market-data) for the live results and unverified operations.
 
+See the [expanded route audit](WEB_CLIENT.md#december-31-route-audit), [route inventory](WEB_ROUTES.tsv) and [live read results](READ_RESULTS.tsv).
+
 The upstream README follows.
 
 # Webull
